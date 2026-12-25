@@ -15,7 +15,7 @@
 
 | [japan-ferry-kb](https://github.com/atsushigo/japan-ferry-kb) | [invosnap](https://github.com/atsushigo/invosnap) | [antique-hunter](https://github.com/atsushigo/antique-hunter) |
 | :-- | :-- | :-- |
-| 関西発の国際フェリー向け RAG チャットボット。公式情報の矛盾を整理し、誤った金額を返さない仕組みを検証。 | 紙の納品書をスマホで撮影し、AI で読み取って POS 用 CSV を出力するツール。 | 中古・骨董の掘り出し物探しツール（PWA）。写真から AI が相場を査定。 |
+| 西日本発の国際フェリー（4 航路）向け RAG チャットボット。公式情報の矛盾を整理し、誤った金額を返さない仕組みを検証。 | 紙の納品書をスマホで撮影し、AI で読み取って POS 用 CSV を出力するツール。 | 中古・骨董の掘り出し物探しツール（PWA）。写真から AI が相場を査定。 |
 | Dify · Gemini · Python | Node.js · Vue 3 · SQLite | Node.js · Vue 3 · Playwright |
 | 2026年11月 | 2026年8月〜 | 2026年8月 |
 
@@ -30,6 +30,13 @@ flowchart LR
   C -->|一致| A[回答を表示]
   C -->|不一致| R[回答を表示せず<br/>再確認を案内]
 ```
+
+| 用途 | モデル | 理由 |
+| :-- | :-- | :-- |
+| 回答 | Gemini 3.5 Flash-Lite | 無料枠が 1 日 500 回（3.8 Flash は 20 回）で、回帰テストを繰り返せる。小さいモデルなので、誤回答の防止はモデル任せにせず、しきい値・プロンプト・金額チェックで担保 |
+| 検索 | gemini-embedding-2 | 多言語対応。日本語や英語の質問でも中国語の資料を検索できる |
+
+**ベクトル検索**：Dify 標準のナレッジベースを使用。資料を 1 段落 1 トピックに分け（現在 63 段落）、質問ごとに近い上位 4 件を取得。類似度 0.71 未満は捨て、1 件も残らなければ LLM を呼ばずに定型メッセージを返します。詳細は [README](https://github.com/atsushigo/japan-ferry-kb#使用的模型與向量庫)。
 
 ## 業務での経験
 
