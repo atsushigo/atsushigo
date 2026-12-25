@@ -21,6 +21,11 @@
 
 ## japan-ferry-kb の回答フロー
 
+![japan-ferry-kb の回答フロー：質問 → 知識検索（しきい値 0.71）→ 根拠あり：LLM が回答 → 金額チェック → 一致なら表示、不一致なら再確認を案内／根拠なし：定型メッセージ（LLM は呼ばない）](assets/ferry-flow.png)
+
+<details>
+<summary>Mermaid ソース / 原始碼</summary>
+
 ```mermaid
 flowchart LR
   Q[質問] --> S[知識検索<br/>しきい値 0.71]
@@ -30,6 +35,8 @@ flowchart LR
   C -->|一致| A[回答を表示]
   C -->|不一致| R[回答を表示せず<br/>再確認を案内]
 ```
+
+</details>
 
 | 用&#8288;途 | モデル | 理由 |
 | :-- | :-- | :-- |
